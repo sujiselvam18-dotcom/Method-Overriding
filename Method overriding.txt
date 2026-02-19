@@ -1,0 +1,301 @@
+Method overriding
+1.Task 1: Basic Method Overriding
+
+Create:
+
+class Animal
+
+Method: void sound()
+
+Print: "Animal makes sound"
+
+class Dog extends Animal
+
+Override sound()
+
+Print: "Dog barks"
+
+🎯 Requirements:
+
+Create object like:
+
+Animal obj = new Dog();
+obj.sound();
+
+
+Predict the output.
+
+Explain:
+
+Why child method is called?
+
+What concept is used here?
+
+solution:
+
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+class dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+       Animal animal = new dog();
+       animal.sound();
+    }
+}
+
+Why is "Dog barks" printed?
+
+Because of Method Overriding + Runtime Polymorphism.
+
+Look at this line:
+
+Animal obj = new Dog();
+
+
+Reference type → Animal
+
+Object type → Dog
+
+In method overriding, Java decides which method to call at runtime, based on the object type, not the reference type
+
+So since object is Dog, it calls:
+
+Dog's sound() method
+
+🎯 What Concept Is Used?
+
+Method Overriding
+
+Runtime Polymorphism
+
+Dynamic Method Dispatch
+
+🔥 Important Interview Rule
+
+In method overriding, method call depends on object type (not reference type).
+
+
+2.Overriding with super Keyword
+
+Create:
+
+class Vehicle
+
+Method: void start()
+
+Print: "Vehicle starts"
+
+class Car extends Vehicle
+
+Override start()
+
+Inside overridden method:
+
+Call parent method using super.start();
+
+Then print "Car starts with key"
+
+🎯 Expected Output:
+Vehicle starts
+Car starts with key
+
+Explain:
+
+Why we use super.method()?
+
+Is it compulsory?
+
+
+solution:
+
+class Vehicle {
+    void start() {
+        System.out.println("Vehicle starts");
+    }
+}
+
+class Car extends Vehicle {
+
+    @Override
+    void start() {
+        super.start();   // calling parent method
+        System.out.println("Car starts with key");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Car c = new Car();
+        c.start();
+    }
+}
+
+Why Use super.start()?
+
+When we override a method, the parent version is hidden.
+
+If we still want to use parent’s logic, we call it using:
+
+super.methodName();
+
+
+So here:
+
+super.start();
+
+
+calls the parent class method first.
+
+❓ Is super.method() compulsory?
+
+❌ No.
+
+If you remove it:
+
+void start() {
+    System.out.println("Car starts with key");
+}
+
+
+Then output will be:
+
+Car starts with key
+
+
+Parent method will NOT run.
+
+🔥 Important Interview Point
+
+super.method() is used when we want to reuse parent class logic inside overridden method.
+
+
+
+
+3.Final Method (Important Interview Question)
+
+Create:
+
+class Parent {
+    final void show() {
+        System.out.println("Parent show");
+    }
+}
+
+class Child extends Parent {
+    void show() {
+        System.out.println("Child show");
+    }
+}
+
+🎯 Question:
+
+Will this compile?
+If not:
+
+Why?
+
+What does final mean here?
+
+solution:
+
+it will NOT compile.
+
+🧠 Why?
+
+If parent class method is declared as:
+
+final void start() { }
+
+
+Then child class cannot override it.
+
+If you try:
+
+class Car extends Vehicle {
+    void start() {   // ❌ Error
+        System.out.println("Car starts");
+    }
+}
+
+
+Compiler error:
+
+Cannot override the final method from Vehicle
+
+🔥 What Does final Mean Here?
+
+When a method is marked as final:
+
+👉 It cannot be overridden
+👉 It locks the method implementation
+👉 Prevents modification in child classes
+
+🎯 Interview-Ready Answer
+
+A final method cannot be overridden because the final keyword prevents method modification in subclasses.
+
+🔥 Important Summary
+Keyword	Can Override?
+normal method	✅ Yes
+final method	❌ No
+static method	❌ No (method hiding)
+private method	❌ No (not inherited)
+
+4.Static Method Overriding (Tricky)
+class A {
+    static void display() {
+        System.out.println("Class A");
+    }
+}
+
+class B extends A {
+    static void display() {
+        System.out.println("Class B");
+    }
+}
+
+
+In main:
+
+A obj = new B();
+obj.display();
+
+🎯 Question:
+
+What will be the output?
+Why?
+
+Is this overriding or something else?
+
+solution:
+
+Class A
+ Why?
+Because the method is static.
+
+Static methods:
+
+Belong to the class, not the object
+
+Are resolved at compile time
+
+Do NOT support runtime polymorphism
+
+So in this code:
+
+A obj = new B();
+obj.display();
+Java checks the reference type (A), not the object type (B).
+
+So it calls:
+
+A.display();
